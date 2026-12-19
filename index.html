@@ -234,8 +234,8 @@
     /* tank light spilling on the wall behind */
     if(lightOn){
       var sp=S.createRadialGradient(tk.x+tk.w*0.5,tk.y+tk.h*0.4,10,tk.x+tk.w*0.5,tk.y+tk.h*0.4,tk.w*0.95);
-      sp.addColorStop(0,'rgba(120,220,214,.20)');
-      sp.addColorStop(0.55,'rgba(96,190,196,.08)');
+      sp.addColorStop(0,'rgba(120,220,214,.32)');
+      sp.addColorStop(0.55,'rgba(96,190,196,.13)');
       sp.addColorStop(1,'rgba(96,190,196,0)');
       S.fillStyle=sp;S.fillRect(0,0,W,g.wallY);
     }
@@ -258,6 +258,32 @@
     var fl=S.createLinearGradient(0,tb.y+tb.h,0,H);
     fl.addColorStop(0,'#221610');fl.addColorStop(1,'#0b0705');
     S.fillStyle=fl;S.fillRect(0,tb.y+tb.h,W,H-tb.y-tb.h);
+
+    /* small potted plant on the table, left of the tank */
+    var ptx=W*0.135, pty=tb.y+tb.h*0.10;
+    S.fillStyle='rgba(0,0,0,.45)';
+    S.beginPath();S.ellipse(ptx,pty+1,W*0.020,H*0.008,0,0,6.284);S.fill();
+    S.fillStyle='#7a4a34';
+    S.beginPath();
+    S.moveTo(ptx-W*0.017,pty-H*0.030);S.lineTo(ptx+W*0.017,pty-H*0.030);
+    S.lineTo(ptx+W*0.012,pty);S.lineTo(ptx-W*0.012,pty);S.closePath();S.fill();
+    S.fillStyle='#2f6b45';
+    for(var lf=0;lf<6;lf++){
+      var la=-1.9+lf*0.55;
+      S.beginPath();
+      S.ellipse(ptx+Math.cos(la)*W*0.014,pty-H*0.042+Math.sin(la)*H*0.012,W*0.013,H*0.006,la,0,6.284);
+      S.fill();
+    }
+    /* a mug on the right */
+    var mgx=W*0.865, mgy=tb.y+tb.h*0.16;
+    S.fillStyle='rgba(0,0,0,.45)';
+    S.beginPath();S.ellipse(mgx,mgy+1,W*0.014,H*0.006,0,0,6.284);S.fill();
+    S.fillStyle='#e8e2d4';
+    rr(mgx-W*0.014,mgy-H*0.034,W*0.028,H*0.034,3);S.fill();
+    S.strokeStyle='#cfc7b6';S.lineWidth=2;
+    S.beginPath();S.arc(mgx+W*0.016,mgy-H*0.018,W*0.008,-1.2,1.2);S.stroke();
+    S.fillStyle='rgba(60,40,26,.9)';
+    rr(mgx-W*0.012,mgy-H*0.030,W*0.024,H*0.004,2);S.fill();
 
     /* tank shadow on the table */
     S.fillStyle='rgba(0,0,0,.45)';
