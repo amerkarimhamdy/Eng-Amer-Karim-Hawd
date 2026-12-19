@@ -260,7 +260,7 @@
     S.fillStyle=fl;S.fillRect(0,tb.y+tb.h,W,H-tb.y-tb.h);
 
     /* small potted plant on the table, left of the tank */
-    var ptx=W*0.135, pty=tb.y+tb.h*0.10;
+    var ptx=W*0.135, pty=tb.y-H*0.004;
     S.fillStyle='rgba(0,0,0,.45)';
     S.beginPath();S.ellipse(ptx,pty+1,W*0.020,H*0.008,0,0,6.284);S.fill();
     S.fillStyle='#7a4a34';
@@ -275,7 +275,7 @@
       S.fill();
     }
     /* a mug on the right */
-    var mgx=W*0.865, mgy=tb.y+tb.h*0.16;
+    var mgx=W*0.875, mgy=tb.y-H*0.004;
     S.fillStyle='rgba(0,0,0,.45)';
     S.beginPath();S.ellipse(mgx,mgy+1,W*0.014,H*0.006,0,0,6.284);S.fill();
     S.fillStyle='#e8e2d4';
