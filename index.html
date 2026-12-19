@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — حوض | حوض سمك على ترابيزة بالليل</title>
+<meta name="description" content="حوض سمك صغير على ترابيزة في أوضة بالليل: حَبّ ينزل في الميّة والسمك يجري عليه. مشروع تفاعلي من Amer Karim.">
+<style>
+  :root{--ink:#eef6f7;--dim:#9fb0b6;--aqua:#7fd6d0;--line:#1e2c31}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:#05090b;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.85;-webkit-font-smoothing:antialiased}
+  header.top{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:rgba(5,9,11,.86);backdrop-filter:blur(9px);border-bottom:1px solid var(--line)}
+  .brand{font-weight:700;letter-spacing:.4px}
+  .brand small{display:block;font-weight:400;color:var(--dim);font-size:11px;letter-spacing:0}
+  nav{display:flex;gap:6px;flex-wrap:wrap}
+  nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:6px 11px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+  nav button:hover{color:var(--ink);border-color:var(--line)}
+  nav button.on{background:var(--aqua);color:#06201f;font-weight:700}
+  main{max-width:1040px;margin:0 auto;padding:22px 18px 70px}
+  section{display:none;animation:fade .35s ease}
+  section.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(26px,5vw,40px);margin:8px 0 4px;letter-spacing:-.5px}
+  h2{font-size:clamp(19px,3.4vw,26px);margin:26px 0 8px}
+  p.lead{color:var(--dim);margin:0 0 16px;max-width:64ch}
+  .muted{color:var(--dim);font-size:14px}
+  .stage{position:relative;border-radius:16px;overflow:hidden;border:1px solid #24363c;box-shadow:0 18px 44px rgba(0,0,0,.65)}
+  #scene{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+  .hud{position:absolute;inset-inline-start:12px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(5,9,11,.76);border:1px solid #2b4046;padding:4px 10px;border-radius:999px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  button.act{background:#0f1c20;border:1px solid #2b4046;color:var(--ink);padding:9px 15px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  button.act:hover{border-color:var(--aqua);color:#fff}
+  button.act.primary{background:var(--aqua);color:#06201f;border-color:var(--aqua);font-weight:700}
+  .list{list-style:none;padding:0;margin:12px 0 0}
+  .list li{border-bottom:1px solid var(--line);padding:9px 2px;display:flex;gap:12px;align-items:baseline}
+  .list .t{color:var(--dim);font-size:12px;min-width:58px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b1417}
+  .card h3{margin:0 0 6px;font-size:15px;color:var(--aqua)}
+  .card p{margin:0;color:var(--dim);font-size:13.5px}
+  footer{border-top:1px solid var(--line);margin-top:32px;padding-top:14px;color:var(--dim);font-size:13px}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:86vw;background:#e4f4f2;color:#0b1d1e;padding:8px 16px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1;transform:none}
+  @media (max-width:560px){header.top{padding:10px 12px}nav button{padding:5px 9px;font-size:12px}main{padding:16px 12px 60px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Eng Amer Karim<small>حوض · أوضة بالليل</small></div>
+  <nav>
+    <button data-go="s-tank" class="on">الحوض</button>
+    <button data-go="s-food">الحَبّ</button>
+    <button data-go="s-log">السجل</button>
+    <button data-go="s-about">عن الموقع</button>
+  </nav>
+</header>
+<main>
+  <section id="s-tank" class="on">
+    <h1>حوض</h1>
+    <p class="lead">حوض سمك صغير على ترابيزة في أوضة في نص الليل، ونور الحوض هو النور الوحيد. دوس على الميّة في أي حتة — الحَبّ ينزل من فوق، والسمك يجري عليه. وزر النور بيطفي الحوض ويولّعه.</p>
+    <div class="stage">
+      <canvas id="scene" width="1040" height="520" aria-label="حوض سمك على ترابيزة بالليل"></canvas>
+      <div class="hud">
+        <span id="hudDrop">حَبّ نزل: 0</span>
+        <span id="hudEat">حَبّ اتاكل: 0</span>
+        <span id="hudFish">سمك: 3</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="act primary" id="btnFeed">ارمي حَبّ</button>
+      <button class="act" id="btnLight">اقفل نور الحوض</button>
+      <button class="act" id="btnSound">شغّل الصوت</button>
+    </div>
+    <p class="muted" id="hint">دوس على الميّة ترمي ٣ حَبّات في المكان اللي دُست فيه. الحَبّ بينزل لتحت والسمك بيلحقه.</p>
+  </section>
+  <section id="s-food">
+    <h1>الحَبّ</h1>
+    <p class="lead">كل دوسة على الميّة بترمي ٣ حَبّات. الحَبّ بيهبط ببطء في الميّة، والسمكة اللي تلاقيه الأول بتاكله.</p>
+    <div class="cards">
+      <div class="card"><h3>الحَبّ اللي نزل</h3><p>كل حَبّة بتتكتب لحظة ما تدخل الميّة، ولو حدّدت ٣ يبقى العدد بيزيد ٣.</p></div>
+      <div class="card"><h3>الحَبّ اللي اتاكل</h3><p>بيزيد لحظة ما السمكة توصل للحَبّة وتاكلها، مش قبل كده.</p></div>
+      <div class="card"><h3>الفرق</h3><p>لو الفرق بينهم مش صفر يبقى فيه حَبّ لسه في الميّة. الرقمين من نفس الحالة اللي بترسم السمك.</p></div>
+    </div>
+  </section>
+  <section id="s-log">
+    <h1>السجل</h1>
+    <p class="lead">كل دوسة وكل مرة تطفي أو تولّع النور بتتكتب هنا بالوقت والأرقام الحقيقية في اللحظة دي.</p>
+    <p class="muted" id="logCount">سطور السجل: 0</p>
+    <ul class="list" id="logList"><li class="muted" id="logEmpty">لسه ما رميتش حَبّ.</li></ul>
+    <div class="row"><button class="act" id="btnWipe">امسح السجل</button></div>
+  </section>
+  <section id="s-about">
+    <h1>عن الموقع</h1>
+    <p class="lead">الموقع ده HTML و CSS و JavaScript بس، من غير مكتبات ومن غير صور. الأوضة والترابيزة والحوض والسمك والنبات كله مرسوم على canvas.</p>
+    <p class="muted">عمل: Eng Amer Karim.</p>
+    <div class="cards">
+      <div class="card"><h3>ليه حوض؟</h3><p>لأن الحوض في نص الليل بيبقى أهدى حاجة في الأوضة: نور صغير، ميّة بتتحرك، وسمك مش مستعجل.</p></div>
+      <div class="card"><h3>إزاي بيشتغل</h3><p>كل سمكة ليها مكان وسرعة واتجاه، وبتحسب أقرب حَبّة ليها كل فريم، فبتلف ناحيتها.</p></div>
+      <div class="card"><h3>الأرقام</h3><p>عدّاد الحَبّ والسجل والسمك بيقروا من نفس الحالة اللي بترسم المشهد.</p></div>
+    </div>
+    <footer>Eng Amer Karim — حوض. اتعمل بإيد، من غير صور ولا قوالب.</footer>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var $=function(id){return document.getElementById(id);};
+  var cv=$('scene'), S=cv.getContext('2d');
+  var t=0, last=0;
+  var dropped=0, eaten=0, lightOn=true, soundOn=false;
+  var pellets=[], fish=[], bubbles=[], motes=[];
+  var log=[];
+
+  function toast(m){var el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._h);toast._h=setTimeout(function(){el.classList.remove('on');},1700);}
+  function clock(){var d=new Date(),h=d.getHours(),m=d.getMinutes();return (h<10?'0':'')+h+':'+(m<10?'0':'')+m;}
+  function rr(x,y,w,h,r){S.beginPath();S.moveTo(x+r,y);S.arcTo(x+w,y,x+w,y+h,r);S.arcTo(x+w,y+h,x,y+h,r);S.arcTo(x,y+h,x,y,r);S.arcTo(x,y,x+w,y,r);S.closePath();}
+
+  function resize(){
+    var w=cv.clientWidth||1040;
+    var h=Math.max(340,Math.min(580,Math.round(w*0.52)));
+    var dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    cv.style.height=h+'px';
+    S.setTransform(dpr,0,0,dpr,0,0);
+    cv._w=w; cv._h=h;
+    if(!fish.length){
+      fish=[
+        {x:0.35,y:0.55,vx:0.00020,vy:0.00005,sz:1.00,ph:0.4,dir:1},
+        {x:0.62,y:0.42,vx:-0.00016,vy:0.00006,sz:0.82,ph:2.1,dir:-1},
+        {x:0.48,y:0.68,vx:0.00012,vy:-0.00004,sz:0.70,ph:4.3,dir:1}
+      ];
+    }
+    bubbles=[];
+    for(var i=0;i<14;i++)bubbles.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*2.0,v:0.00020+Math.random()*0.00035,ph:Math.random()*6});
+    motes=[];
+    for(var j=0;j<18;j++)motes.push({x:Math.random(),y:Math.random(),v:0.00015+Math.random()*0.0004,a:0.05+Math.random()*0.12});
+  }
+
+  function geo(){
+    var W=cv._w,H=cv._h;
+    var tw=Math.min(W*0.60,W*0.60), th=H*0.46;
+    return {W:W,H:H,wallY:H*0.64,
+      table:{x:W*0.5,y:H*0.64,w:W*1.04,h:H*0.13},
+      tank:{x:W*0.52-tw/2,y:H*0.64-th,w:tw,h:th},
+      water:{top:H*0.64-th+H*0.035, bot:H*0.64-H*0.055}};
+  }
+
+  /* ---------- sound ---------- */
+  var AC=null,master=null,humG=null;
+  function initSound(){
+    if(AC) return;
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    master=AC.createGain(); master.gain.value=0.0; master.connect(AC.destination);
+    var buf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);
+    var d=buf.getChannelData(0);
+    for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*0.25;
+    var src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
+    var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=420;
+    humG=AC.createGain(); humG.gain.value=0.05;
+    src.connect(lp); lp.connect(humG); humG.connect(master); src.start();
+  }
+  function blip(f){
+    if(!AC||!soundOn) return;
+    var o=AC.createOscillator(), g=AC.createGain();
+    o.type='sine'; o.frequency.value=f;
+    g.gain.setValueAtTime(0.0,AC.currentTime);
+    g.gain.linearRampToValueAtTime(0.10,AC.currentTime+0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+0.28);
+    o.connect(g); g.connect(master); o.start(); o.stop(AC.currentTime+0.3);
+  }
+
+  /* ---------- numbers + log ---------- */
+  function paintHud(){
+    $('hudDrop').textContent='حَبّ نزل: '+dropped;
+    $('hudEat').textContent='حَبّ اتاكل: '+eaten;
+    $('hudFish').textContent='سمك: '+fish.length;
+  }
+  function paintLog(){
+    $('logCount').textContent='سطور السجل: '+log.length;
+    var ul=$('logList');
+    if(!log.length){ul.innerHTML='<li class="muted" id="logEmpty">لسه ما رميتش حَبّ.</li>';return;}
+    ul.innerHTML='';
+    for(var i=log.length-1;i>=0;i--){
+      var li=document.createElement('li');
+      var sp=document.createElement('span'); sp.className='t'; sp.textContent=log[i].t;
+      var tx=document.createElement('span'); tx.textContent=log[i].m;
+      li.appendChild(sp); li.appendChild(tx); ul.appendChild(li);
+    }
+  }
+  function addLog(m){ log.push({t:clock(),m:m}); paintLog(); }
+
+  /* ---------- feeding ---------- */
+  function dropFood(px,py){
+    var g=geo();
+    var wx=px, wy=g.water.top+4;
+    var n=3;
+    for(var i=0;i<n;i++){
+      pellets.push({x:wx+(Math.random()-0.5)*g.tank.w*0.06, y:wy-Math.random()*6,
+        vy:0.010+Math.random()*0.006, vx:(Math.random()-0.5)*0.004, eaten:false, wob:Math.random()*6});
+    }
+    dropped+=n;
+    paintHud();
+    blip(520+Math.random()*120);
+    addLog('رميت '+n+' حَبّ — نزل '+dropped+'، اتاكل '+eaten+'.');
+  }
+  function toggleLight(){
+    lightOn=!lightOn;
+    $('btnLight').textContent=lightOn?'اقفل نور الحوض':'ولّع نور الحوض';
+    blip(lightOn?660:330);
+    addLog((lightOn?'ولّعت':'قفلت')+' نور الحوض — نزل '+dropped+'، اتاكل '+eaten+'.');
+    toast(lightOn?'نور الحوض ولّع':'الحوض بقى في الضلمة');
+  }
+  function toggleSound(){
+    initSound();
+    soundOn=!soundOn;
+    master.gain.setTargetAtTime(soundOn?0.35:0.0,AC.currentTime,0.15);
+    $('btnSound').textContent=soundOn?'اقفل الصوت':'شغّل الصوت';
+    toast(soundOn?'الصوت شغال':'الصوت اتقفل');
+  }
+
+  /* ---------- drawing ---------- */
+  function drawScene(dt){
+    var g=geo(), W=g.W, H=g.H, tk=g.tank;
+    S.clearRect(0,0,W,H);
+
+    /* wall */
+    var wall=S.createLinearGradient(0,0,0,g.wallY);
+    wall.addColorStop(0,'#101a1e');wall.addColorStop(0.6,'#16242a');wall.addColorStop(1,'#0b1316');
+    S.fillStyle=wall;S.fillRect(0,0,W,g.wallY);
+
+    /* tank light spilling on the wall behind */
+    if(lightOn){
+      var sp=S.createRadialGradient(tk.x+tk.w*0.5,tk.y+tk.h*0.4,10,tk.x+tk.w*0.5,tk.y+tk.h*0.4,tk.w*0.95);
+      sp.addColorStop(0,'rgba(120,220,214,.20)');
+      sp.addColorStop(0.55,'rgba(96,190,196,.08)');
+      sp.addColorStop(1,'rgba(96,190,196,0)');
+      S.fillStyle=sp;S.fillRect(0,0,W,g.wallY);
+    }
+
+    /* table */
+    var tb=g.table;
+    S.fillStyle='rgba(0,0,0,.5)';
+    S.fillRect(0,tb.y-H*0.012,W,H*0.02);
+    var wood=S.createLinearGradient(0,tb.y,0,tb.y+tb.h);
+    wood.addColorStop(0,'#6b4a2e');wood.addColorStop(0.28,'#4e3420');wood.addColorStop(1,'#2a1a0f');
+    S.fillStyle=wood;S.fillRect(0,tb.y,W,tb.h);
+    S.strokeStyle='rgba(20,12,6,.35)';S.lineWidth=1;
+    for(var gg=0;gg<6;gg++){var gy=tb.y+tb.h*(gg/6);S.beginPath();S.moveTo(0,gy);S.lineTo(W,gy+1);S.stroke();}
+    /* light pool on the table under the tank */
+    if(lightOn){
+      var pl=S.createRadialGradient(tk.x+tk.w*0.5,tb.y+tb.h*0.35,4,tk.x+tk.w*0.5,tb.y+tb.h*0.35,tk.w*0.72);
+      pl.addColorStop(0,'rgba(130,226,220,.26)');pl.addColorStop(1,'rgba(130,226,220,0)');
+      S.fillStyle=pl;S.fillRect(0,tb.y,W,tb.h);
+    }
+    var fl=S.createLinearGradient(0,tb.y+tb.h,0,H);
+    fl.addColorStop(0,'#221610');fl.addColorStop(1,'#0b0705');
+    S.fillStyle=fl;S.fillRect(0,tb.y+tb.h,W,H-tb.y-tb.h);
+
+    /* tank shadow on the table */
+    S.fillStyle='rgba(0,0,0,.45)';
+    S.beginPath();S.ellipse(tk.x+tk.w*0.52,tb.y+tb.h*0.55,tk.w*0.52,tb.h*0.20,0,0,6.284);S.fill();
+
+    /* ---- inside the tank: back glass + water ---- */
+    var wat=g.water;
+    var wg=S.createLinearGradient(0,wat.top,0,wat.bot);
+    if(lightOn){wg.addColorStop(0,'#1d5b63');wg.addColorStop(0.5,'#14434d');wg.addColorStop(1,'#0b2b33');}
+    else{wg.addColorStop(0,'#0a2230');wg.addColorStop(1,'#061720');}
+    S.fillStyle=wg;
+    S.beginPath();rr(tk.x+3,tk.y+3,tk.w-6,tk.h-6,6);S.fill();
+
+    /* light cone from the lamp bar inside the tank */
+    if(lightOn){
+      var lg=S.createLinearGradient(tk.x,tk.y,tk.x,tk.y+tk.h*0.9);
+      lg.addColorStop(0,'rgba(190,255,250,.22)');lg.addColorStop(1,'rgba(190,255,250,0)');
+      S.fillStyle=lg;S.beginPath();rr(tk.x+3,tk.y+3,tk.w-6,tk.h-6,6);S.fill();
+    }
+
+    /* gravel bed */
+    var gvH=H*0.075, gy0=wat.bot-gvH*0.45;
+    var gv=S.createLinearGradient(0,gy0,0,wat.bot+gvH*0.6);
+    gv.addColorStop(0,'#8a7a5e');gv.addColorStop(1,'#40372a');
+    S.fillStyle=gv;
+    S.beginPath();
+    S.moveTo(tk.x+4,wat.bot+gvH*0.6);
+    S.lineTo(tk.x+4,gy0);
+    for(var gx=tk.x+4;gx<tk.x+tk.w-4;gx+=W*0.018){
+      S.lineTo(gx,gy0+Math.sin(gx*0.05)*H*0.008);
+    }
+    S.lineTo(tk.x+tk.w-4,wat.bot+gvH*0.6);
+    S.closePath();S.fill();
+    /* pebbles */
+    for(var pb=0;pb<26;pb++){
+      var px2=tk.x+6+((pb*37)%Math.floor(tk.w-12));
+      var py2=gy0+H*0.012+((pb*53)%Math.floor(gvH*0.5));
+      S.fillStyle=pb%3===0?'rgba(210,198,168,.55)':'rgba(160,150,128,.45)';
+      S.beginPath();S.ellipse(px2,py2,W*0.004+((pb%3)*W*0.001),H*0.004,0,0,6.284);S.fill();
+    }
+
+    /* plants */
+    var plants=[{x:0.13,h:0.52,c:'#2f7a4e'},{x:0.22,h:0.34,c:'#3d8a56'},{x:0.80,h:0.46,c:'#2b6f49'},{x:0.88,h:0.30,c:'#3b8f63'},{x:0.70,h:0.22,c:'#356f4a'}];
+    plants.forEach(function(p,pi){
+      var bx=tk.x+tk.w*p.x, bh=tk.h*p.h;
+      S.strokeStyle=p.c;S.lineWidth=Math.max(1.4,W*0.0022);S.lineCap='round';
+      for(var b=0;b<5;b++){
+        var off=(b-2)*W*0.006;
+        S.beginPath();
+        S.moveTo(bx+off,wat.bot+gvH*0.3);
+        for(var sy=0;sy<=10;sy++){
+          var yy=wat.bot+gvH*0.3-(bh*sy/10);
+          var xx=bx+off+Math.sin(t*0.8+pi+sy*0.5+b)*W*0.012*(sy/10);
+          S.lineTo(xx,yy);
+        }
+        S.stroke();
+      }
+    });
+
+    /* air bubbles from the filter */
+    var fx=tk.x+tk.w*0.06, fy=wat.bot-H*0.01;
+    S.strokeStyle='rgba(150,220,225,.25)';S.lineWidth=2;
+    S.beginPath();S.moveTo(fx,tk.y+tk.h*0.12);S.lineTo(fx,fy);S.stroke();
+    bubbles.forEach(function(b){
+      b.y-=b.v*(lightOn?1:0.8);
+      if(b.y<0.02){b.y=1.0;b.x=0.03+Math.random()*0.09;}
+      var bx2=tk.x+tk.w*(0.03+b.x*0.12)+Math.sin(t*2+b.ph)*W*0.004;
+      var by2=wat.top+(wat.bot-wat.top)*b.y;
+      S.strokeStyle='rgba(200,245,248,'+(lightOn?0.55:0.22)+')';
+      S.lineWidth=1;
+      S.beginPath();S.arc(bx2,by2,b.r,0,6.284);S.stroke();
+    });
+
+    /* ---- food pellets ---- */
+    pellets.forEach(function(p){
+      if(p.eaten) return;
+      p.y+=p.vy*dt*0.06;
+      p.x+=Math.sin(t*3+p.wob)*W*0.0006;
+      var floorY=wat.bot+H*0.008;
+      if(p.y>floorY){p.y=floorY;p.vy=0;}
+      S.fillStyle='#d9b46a';
+      S.beginPath();S.arc(p.x,p.y,Math.max(1.6,W*0.0026),0,6.284);S.fill();
+      S.fillStyle='rgba(255,236,190,.5)';
+      S.beginPath();S.arc(p.x-W*0.0007,p.y-H*0.0007,Math.max(0.6,W*0.0011),0,6.284);S.fill();
+    });
+
+    /* ---- fish ---- */
+    fish.forEach(function(f,fi){
+      /* steering */
+      var target=null,best=1e9;
+      pellets.forEach(function(p){
+        if(p.eaten) return;
+        var dx=p.x-(tk.x+tk.w*f.x), dy=p.y-(wat.top+(wat.bot-wat.top)*f.y);
+        var d=dx*dx+dy*dy;
+        if(d<best){best=d;target=p;}
+      });
+      if(target){
+        var tx=target.x, ty=target.y;
+        var cx2=tk.x+tk.w*f.x, cy2=wat.top+(wat.bot-wat.top)*f.y;
+        var ang=Math.atan2(ty-cy2,tx-cx2);
+        f.vx+=Math.cos(ang)*0.000012*dt*0.06;
+        f.vy+=Math.sin(ang)*0.000010*dt*0.06;
+        var dist=Math.sqrt(best);
+        if(dist<Math.max(10,W*0.014)){ target.eaten=true; eaten++; paintHud(); blip(880+fi*60); }
+      } else {
+        f.vx+=Math.sin(t*0.7+f.ph)*0.0000035*dt*0.06;
+        f.vy+=Math.cos(t*0.9+f.ph)*0.0000025*dt*0.06;
+      }
+      /* speed limit + damping */
+      var sp=Math.sqrt(f.vx*f.vx+f.vy*f.vy), maxs=0.00055;
+      if(sp>maxs){f.vx*=maxs/sp;f.vy*=maxs/sp;}
+      f.vx*=0.995; f.vy*=0.995;
+      f.x+=f.vx*dt*0.06; f.y+=f.vy*dt*0.06;
+      if(f.x<0.08){f.x=0.08;f.vx=Math.abs(f.vx);} if(f.x>0.92){f.x=0.92;f.vx=-Math.abs(f.vx);}
+      if(f.y<0.12){f.y=0.12;f.vy=Math.abs(f.vy);} if(f.y>0.88){f.y=0.88;f.vy=-Math.abs(f.vy);}
+      if(Math.abs(f.vx)>0.00002) f.dir=f.vx>0?1:-1;
+
+      var fxp=tk.x+tk.w*f.x, fyp=wat.top+(wat.bot-wat.top)*f.y;
+      var fs=Math.max(5,W*0.011)*f.sz;
+      S.save();S.translate(fxp,fyp);S.scale(f.dir,1);
+      /* tail */
+      var tw2=Math.sin(t*7+f.ph)*0.35;
+      S.fillStyle=lightOn?'rgba(240,190,120,.92)':'rgba(150,140,110,.7)';
+      S.beginPath();
+      S.moveTo(-fs*1.0,0);
+      S.lineTo(-fs*2.0,-fs*0.55+tw2*fs*0.2);
+      S.lineTo(-fs*2.0, fs*0.55+tw2*fs*0.2);
+      S.closePath();S.fill();
+      /* body */
+      S.beginPath();S.ellipse(0,0,fs*1.15,fs*0.62,0,0,6.284);
+      S.fillStyle=lightOn?'rgba(255,208,132,.96)':'rgba(160,150,120,.75)';S.fill();
+      /* fin */
+      S.beginPath();S.ellipse(-fs*0.1,-fs*0.5,fs*0.42,fs*0.2,0.3,0,6.284);
+      S.fillStyle='rgba(255,226,170,.55)';S.fill();
+      /* eye */
+      S.beginPath();S.arc(fs*0.62,-fs*0.10,Math.max(1.2,fs*0.14),0,6.284);
+      S.fillStyle='#1a1f22';S.fill();
+      S.restore();
+    });
+
+    /* ---- glass: rim, reflections, waterline ---- */
+    S.strokeStyle='rgba(200,240,244,.55)';S.lineWidth=2;
+    rr(tk.x+2,tk.y+2,tk.w-4,tk.h-4,8);S.stroke();
+    /* lamp bar inside the top */
+    S.fillStyle='rgba(30,40,44,.9)';
+    rr(tk.x+tk.w*0.10,tk.y+H*0.008,tk.w*0.80,H*0.016,3);S.fill();
+    if(lightOn){
+      S.fillStyle='rgba(220,255,250,.85)';
+      rr(tk.x+tk.w*0.13,tk.y+H*0.020,tk.w*0.74,H*0.005,2);S.fill();
+    }
+    /* waterline */
+    S.strokeStyle='rgba(190,240,244,'+(lightOn?0.5:0.25)+')';S.lineWidth=1.2;
+    S.beginPath();
+    for(var wl=0;wl<=tk.w-8;wl+=6){
+      var wy=wat.top+Math.sin(wl*0.03+t*1.6)*H*0.004;
+      if(wl===0)S.moveTo(tk.x+4+wl,wy);else S.lineTo(tk.x+4+wl,wy);
+    }
+    S.stroke();
+    /* vertical glass highlights */
+    var hl=S.createLinearGradient(tk.x,0,tk.x+tk.w,0);
+    hl.addColorStop(0,'rgba(255,255,255,.10)');hl.addColorStop(0.18,'rgba(255,255,255,.02)');
+    hl.addColorStop(0.55,'rgba(255,255,255,0)');hl.addColorStop(0.86,'rgba(255,255,255,.10)');
+    hl.addColorStop(1,'rgba(255,255,255,.03)');
+    S.fillStyle=hl;rr(tk.x+2,tk.y+2,tk.w-4,tk.h-4,8);S.fill();
+
+    /* dust motes in the room */
+    motes.forEach(function(m){
+      m.y-=m.v; if(m.y<0)m.y=1;
+      S.fillStyle='rgba(200,235,240,'+(lightOn?m.a*2.2:m.a*0.6)+')';
+      S.beginPath();S.arc(m.x*W,m.y*g.wallY,1.1,0,6.284);S.fill();
+    });
+  }
+
+  /* ---------- loop ---------- */
+  function loop(ts){
+    if(!last) last=ts;
+    var dt=Math.min(48,ts-last); last=ts;
+    t+=dt/1000;
+    /* clear eaten pellets */
+    pellets=pellets.filter(function(p){return !p.eaten;});
+    drawScene(dt);
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- events ---------- */
+  cv.addEventListener('pointerdown',function(e){
+    var r=cv.getBoundingClientRect();
+    var x=(e.clientX-r.left)*(cv._w/r.width);
+    var y=(e.clientY-r.top)*(cv._h/r.height);
+    var g=geo(), tk=g.tank;
+    if(x>tk.x&&x<tk.x+tk.w&&y>g.water.top-6&&y<g.water.bot+8){
+      dropFood(x,y);
+    } else {
+      toast('دوس جوّه الميّة عشان ترمي حَبّ');
+    }
+  });
+  $('btnFeed').addEventListener('click',function(){
+    var g=geo();
+    dropFood(g.tank.x+g.tank.w*(0.25+Math.random()*0.5));
+  });
+  $('btnLight').addEventListener('click',toggleLight);
+  $('btnSound').addEventListener('click',toggleSound);
+  $('btnWipe').addEventListener('click',function(){
+    log=[]; paintLog(); toast('السجل اتمسح — العدّادات زي ما هي');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){
+    b.addEventListener('click',function(){
+      Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.remove('on');});
+      Array.prototype.forEach.call(document.querySelectorAll('main section'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      $(b.getAttribute('data-go')).classList.add('on');
+    });
+  });
+  window.addEventListener('resize',function(){resize();});
+
+  window.__hawd={state:function(){
+    return {
+      dropped:dropped, hudDrop:parseInt($('hudDrop').textContent.replace(/\D/g,''),10),
+      eaten:eaten, hudEat:parseInt($('hudEat').textContent.replace(/\D/g,''),10),
+      pelletsInWater:pellets.length, light:lightOn,
+      logRows:$('logList').querySelectorAll('li').length,
+      logEntries:log.length,
+      logCount:parseInt($('logCount').textContent.replace(/\D/g,''),10),
+      fish:fish.length
+    };
+  }};
+
+  resize(); paintHud(); paintLog(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
