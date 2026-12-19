@@ -334,8 +334,8 @@
     /* ---- food pellets ---- */
     pellets.forEach(function(p){
       if(p.eaten) return;
-      p.y+=p.vy*dt*0.06;
-      p.x+=Math.sin(t*3+p.wob)*W*0.0006;
+      p.y+=p.vy*dt*3.2;
+      p.x+=Math.sin(t*3+p.wob)*W*0.004;
       var floorY=wat.bot+H*0.008;
       if(p.y>floorY){p.y=floorY;p.vy=0;}
       S.fillStyle='#d9b46a';
@@ -358,19 +358,19 @@
         var tx=target.x, ty=target.y;
         var cx2=tk.x+tk.w*f.x, cy2=wat.top+(wat.bot-wat.top)*f.y;
         var ang=Math.atan2(ty-cy2,tx-cx2);
-        f.vx+=Math.cos(ang)*0.000012*dt*0.06;
-        f.vy+=Math.sin(ang)*0.000010*dt*0.06;
+        f.vx+=Math.cos(ang)*0.000010*dt*0.30;
+        f.vy+=Math.sin(ang)*0.000008*dt*0.30;
         var dist=Math.sqrt(best);
         if(dist<Math.max(10,W*0.014)){ target.eaten=true; eaten++; paintHud(); blip(880+fi*60); }
       } else {
-        f.vx+=Math.sin(t*0.7+f.ph)*0.0000035*dt*0.06;
-        f.vy+=Math.cos(t*0.9+f.ph)*0.0000025*dt*0.06;
+        f.vx+=Math.sin(t*0.7+f.ph)*0.0000035*dt*0.30;
+        f.vy+=Math.cos(t*0.9+f.ph)*0.0000025*dt*0.30;
       }
       /* speed limit + damping */
-      var sp=Math.sqrt(f.vx*f.vx+f.vy*f.vy), maxs=0.00055;
+      var sp=Math.sqrt(f.vx*f.vx+f.vy*f.vy), maxs=0.00060;
       if(sp>maxs){f.vx*=maxs/sp;f.vy*=maxs/sp;}
       f.vx*=0.995; f.vy*=0.995;
-      f.x+=f.vx*dt*0.06; f.y+=f.vy*dt*0.06;
+      f.x+=f.vx*dt*0.30; f.y+=f.vy*dt*0.30;
       if(f.x<0.08){f.x=0.08;f.vx=Math.abs(f.vx);} if(f.x>0.92){f.x=0.92;f.vx=-Math.abs(f.vx);}
       if(f.y<0.12){f.y=0.12;f.vy=Math.abs(f.vy);} if(f.y>0.88){f.y=0.88;f.vy=-Math.abs(f.vy);}
       if(Math.abs(f.vx)>0.00002) f.dir=f.vx>0?1:-1;
@@ -397,6 +397,14 @@
       S.fillStyle='#1a1f22';S.fill();
       S.restore();
     });
+
+    /* ---- black plastic top and base frames ---- */
+    S.fillStyle='#141b1e';
+    rr(tk.x-1,tk.y-3,tk.w+2,H*0.012,3);S.fill();
+    S.fillStyle='#1b2428';
+    rr(tk.x-2,tk.y+tk.h-H*0.014,tk.w+4,H*0.020,3);S.fill();
+    S.fillStyle='rgba(255,255,255,.06)';
+    rr(tk.x-1,tk.y-3,tk.w+2,H*0.003,2);S.fill();
 
     /* ---- glass: rim, reflections, waterline ---- */
     S.strokeStyle='rgba(200,240,244,.55)';S.lineWidth=2;
